@@ -1,0 +1,34 @@
+@use '../utils' as *;
+/*----------------------------------------*/
+/*  2.4 Animations
+/*----------------------------------------*/
+
+@keyframes rotate_anim {
+	0% {
+	  -webkit-transform: rotate(0deg);
+	  transform: rotate(0deg);
+	}
+	100% {
+	  -webkit-transform: rotate(360deg);
+	  transform: rotate(360deg);
+	}
+}
+
+
+@keyframes text_upper {
+	0% {
+		transform:translateY(0)
+	}
+	to {
+		transform:translateY(-105%)
+	}
+}
+
+@keyframes text_bottom {
+	0% {
+		transform:translateY(105%)
+	}
+	to {
+		transform:translateY(0)
+	}
+}

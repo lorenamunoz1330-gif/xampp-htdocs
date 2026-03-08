@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ranking Privado</title>
+  <link rel="stylesheet" href="api/css/ranking.css?v=3">
+  <style>
+  .ranking-wrapper {
+      width: 100% !important;
+  }
+  </style>
+</head>
+<body>
+
+
+<div id="content" style="display:none">
+
+   <div class="ranking-wrapper">
+
+        <div class="ranking-header">
+            <div class="logo-left">
+                <img src="api/img/Logo.png" alt="Logo izquierda">
+            </div>
+
+            <div class="logo-right">
+                <img src="api/img/Logo2.png" alt="Logo derecha">
+            </div>
+        </div>
+
+  <div class="ranking-container">
+    <table id="usuarios">
+      <thead>
+        <tr>
+          <th class="id">#</th>
+          <th class="name_player">Name</th>
+          <th>Email</th>
+          <th class="pista num_1">1</th>
+          <th class="pista num_2">2</th>
+          <th class="pista num_3">3</th>
+          <th class="pista">4</th>
+          <th class="pista">5</th>
+          <th class="pista">6</th>
+          <th class="pista">7</th>
+          <th class="pista">8</th>
+          <th class="score">Total</th>
+        </tr>
+      </thead>
+      <tbody id="ranking-body"></tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+
+<script src="js/ranking_admin.js?v=4"></script>
+</body>
+</html>

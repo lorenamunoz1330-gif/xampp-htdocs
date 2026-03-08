@@ -1,0 +1,17 @@
+{
+	"name": "Ruleta Roche",
+	"short_name": "Ruleta Roche",
+	"description": "",
+	"start_url": "index.html",
+	"display": "fullscreen",
+	"orientation": "portrait",
+	"background_color": "#f5f5f2",
+	"icons": [
+		{
+			"src": "icons/icon-16.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		}
+	],
+	"screenshots": []
+}

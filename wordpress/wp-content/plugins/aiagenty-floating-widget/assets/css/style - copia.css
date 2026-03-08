@@ -1,0 +1,172 @@
+/* ===============================
+   LAUNCHER (BOTÓN FLOTANTE)
+================================ */
+
+#aiagenty-launcher {
+    position: fixed;
+    z-index: 99999;
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    right: -10px;
+    width: fit-content;
+    height: auto;
+}
+
+
+#aiagenty-launcher:hover {
+    transform: translateY(-2px);
+}
+#aiagenty-launcher.open {
+    padding: 10px;
+}
+
+/* Avatar */
+#aiagenty-launcher img {
+    width: 49px;
+    height: 55px;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.02);
+}
+#aiagenty-launcher {
+    pointer-events: none;
+}
+
+#aiagenty-launcher img {
+    pointer-events: auto;
+}
+
+
+/* ===============================
+   TEXTO
+================================ */
+
+.aiagenty-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: #1f2937;
+    white-space: nowrap;
+
+    opacity: 1;
+    transform: translateX(0);
+
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Ocultar texto cuando el iframe está abierto */
+#aiagenty-launcher.open .aiagenty-text {
+    display: none;
+    transform: translateX(10px);
+    pointer-events: none;
+}
+
+
+/* ===============================
+   IFRAME CONTAINER
+================================ */
+
+#aiagenty-iframe-container {
+    position: fixed;
+    width: 310px;
+    height: 520px;
+    z-index: 99998;
+    border-radius: 18px;
+    overflow: hidden;
+
+
+    opacity: 0;
+    transform: translateY(40px) scale(0.92);
+    transform-origin: bottom right;
+    pointer-events: none;
+
+    transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Estado abierto */
+#aiagenty-iframe-container.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+
+/* ===============================
+   IFRAME
+================================ */
+
+#aiagenty-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+
+/* ===============================
+   BOTÓN CERRAR (SI LO USAS)
+================================ */
+
+#aiagenty-close {
+    width: 32px;
+    height: 32px;
+    background: #ff3b30;
+    color: white;
+    border: none;
+    cursor: pointer;
+
+    border-radius: 50%;
+    font-size: 18px;
+    line-height: 1;
+
+    transition: transform 0.2s ease;
+}
+
+#aiagenty-close:hover {
+    transform: scale(1.1);
+}
+
+
+/* ===============================
+   POSICIONES
+================================ */
+
+.bottom-right {
+    bottom: 20px;
+    right: 20px;
+}
+
+.bottom-left {
+    bottom: 20px;
+    left: 20px;
+}
+
+.top-right {
+    top: 20px;
+    right: 20px;
+}
+
+.top-left {
+    top: 20px;
+    left: 20px;
+}
+
+
+/* ===============================
+   MOBILE
+================================ */
+
+@media (max-width: 480px) {
+
+    #aiagenty-iframe-container {
+        width: 72vw;
+        height: 50vh;
+    }
+
+}

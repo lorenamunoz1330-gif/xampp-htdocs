@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rebrand Game AR</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .iframe-container {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Imagen de portada */
+    .cover-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      background: #ffe667 url('u008.png') center center no-repeat;
+      background-size: contain;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1s ease;
+    }
+
+    /* Efecto de desvanecimiento */
+    .fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="iframe-container">
+    <!-- Imagen de portada -->
+    <div class="cover-image" id="coverImage"></div>
+
+    <!-- Contenido AR -->
+    <iframe
+      src="https://produccinezpheratech.8thwall.app/ar-acv/"
+      allow="camera; autoplay; microphone; fullscreen; xr-spatial-tracking"
+      allowfullscreen
+      loading="eager">
+    </iframe>
+  </div>
+
+  <script>
+    // Espera 4 segundos y desvanece la imagen
+    setTimeout(() => {
+      const cover = document.getElementById('coverImage');
+      if (cover) cover.classList.add('fade-out');
+    }, 4000);
+  </script>
+</body>
+</html>

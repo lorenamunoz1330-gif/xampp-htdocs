@@ -1,0 +1,244 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.7 team css
+/*----------------------------------------*/
+
+.px-team{
+    &-title{
+        font-size: 20px;
+        line-height: 1;
+        font-weight: 600;
+        margin-bottom: 0;
+        letter-spacing: -0.03em;
+        color: var(--tp-common-px-black);
+    }
+    &-item{
+        &:hover{
+            & .px-team-social-icon{
+                & a{
+                    opacity: 1;
+                    visibility: visible;
+                    transform: translateY(0);
+                }
+            }
+            & .px-team-social-link{
+                & svg{
+                    transform: rotate(180deg);
+                }
+            }
+        }
+    }
+    &-content{
+        & span{
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 1;
+        }
+    }
+    &-thumb{
+        margin-bottom: 25px;
+    }
+    &-social{
+        &-link,
+        &-icon a{
+            display: block;
+            height: 46px;
+            width: 45px;
+            margin: 6px 0;
+            line-height: 48px;
+            text-align: center;
+            border-radius: 50%;
+            position: relative;
+            color: var(--tp-common-px-black);
+            background-color: var(--tp-common-px-white);
+            &:hover{
+                &::after{
+                    opacity: 1;
+                    visibility: visible;
+                    transform: scale(1);
+                }
+            }
+            &::after{
+                position: absolute;
+                top: 0;
+                left: 0;
+                content: "";
+                width: 100%;
+                height: 100%;
+                z-index: -1;
+                opacity: 0;
+                visibility: hidden;
+                border-radius: 50%;
+                transform: scale(0.3);
+                transition: .5s ease-in-out;
+                background-color: var(--tp-common-px-orange);
+            }
+        }
+        &-icon{
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            & > a{
+                opacity: 0;
+                visibility: hidden;
+                transition: .2s ease-in-out;
+                transform: translateY(-20px);
+                &:nth-child(1) {
+                   transition-delay: 0.1s;
+                }
+                &:nth-child(2) {
+                   transition-delay: 0.2s;
+                }
+                &:nth-child(3) {
+                   transition-delay: 0.3s;
+                }
+            }
+        }
+    }
+    &-top{
+        @media #{$xs} {
+            margin-bottom: 40px;
+        }
+    }
+    &-6{
+        &-pt{
+            padding-top: 330px;
+            @media #{$lg,$md,$xs}{
+                padding-top: 80px;
+            }
+        }
+    }
+}
+
+.px-team-inner{
+    &-ptb{
+        @media #{$xl,$lg} {
+            padding-top: 100px;
+        }
+        @media #{$xs} {
+            padding-top: 60px;
+        }
+    }
+}
+
+
+.in-team{
+    &-hero{
+        &-area{
+            @media #{$lg} {
+                padding-bottom: 50px;
+            }
+            @media #{$md,$xs} {
+                padding-bottom: 0;
+            }
+        }
+        &-title{
+            font-size: 200px;
+            font-weight: 700;
+            line-height: .8;
+            text-transform: uppercase;
+            color: var(--tp-common-px-black);
+            font-family: var(--tp-ff-thunder);
+            @media #{$xxl} {
+                font-size: 185px;
+            }
+            @media #{$xl} {
+                font-size: 140px;
+            }
+            @media #{$lg} {
+                font-size: 135px;
+            }
+            @media #{$md} {
+                font-size: 100px;
+            }
+            @media #{$xs} {
+                font-size: 80px;
+            }
+            & span{
+                color: var(--tp-common-px-orange);
+            }
+            & img{
+                transform: translateY(-15px);
+                @media #{$xs} {
+                    display: none;
+                }
+            }
+        }
+        &-content{
+            & p{
+                font-size: 22px;
+                font-weight: 500;
+                padding-left: 490px;
+                color: var(--tp-common-px-black);
+                @media #{$xl} {
+                    padding-left: 410px;
+                }
+                @media #{$lg,$md,$xs} {
+                    padding-left: 0;
+                }
+                & br{
+                    @media #{$xs} {
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.td-hero{
+    &-area{
+        @media #{$md,$xs} {
+            padding-top: 140px;
+        }
+    }
+    &-title{
+        font-size: 100px;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--tp-common-px-black);
+        font-family: var(--tp-ff-thunder);
+        @media #{$lg} {
+            font-size: 80px;
+        }
+        @media #{$md} {
+            font-size: 70px;
+        }
+        @media #{$xs} {
+            font-size: 55px;
+        }
+        & br{
+            @media #{$xs} {
+                display: none;
+            }
+        }
+    }
+}
+
+.px-team-details{
+    &-style{
+        &.tp-team-details-area{
+            @media #{$md,$xs} {
+                padding-top: 60px;
+            }
+        }
+        & .tp-team-details{
+            &-wrapper{
+                @media #{$xl,$lg} {
+                    padding-left: 0;
+                }
+            }
+        }
+        & .tp-team-details-thumb img {
+            border-radius: 0;
+        }
+        & .tp-team-details-text-title {
+            font-size: 70px;
+            font-weight: 600;
+            line-height: 1;
+            color: var(--tp-common-px-black);
+            font-family: var(--tp-ff-thundermed);
+        }
+    }
+}

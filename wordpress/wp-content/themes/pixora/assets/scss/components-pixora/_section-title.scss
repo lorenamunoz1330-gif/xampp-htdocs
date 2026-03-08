@@ -1,0 +1,154 @@
+@use '../utils' as *;
+
+/*----------------------------------------*/
+/*  2.15 Section Title
+/*----------------------------------------*/
+.px-section{
+    &-subtitle{
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+        font-size: 16px;
+        display: inline-block;
+        letter-spacing: -0.03em;
+        color: var(--tp-common-px-black);
+        @media #{$lg}{
+            padding-top: 0;
+            padding-bottom: 20px;
+        }
+        @media #{$md,$xs}{
+            padding-top: 0;
+            padding-bottom: 20px;
+            margin-bottom: 0;
+        }
+        & i{
+            height: 20px;
+            width: 20px;
+            margin-right: 10px;
+            display: inline-grid;
+            border-radius: 50%;
+            text-align: center;
+            place-content: center;
+            background-color: #D9D9D9;
+            color: var(--tp-common-px-black);
+        }
+        &.white-style{
+            color: var(--tp-common-px-white);
+            & i{
+                color: var(--tp-common-px-white);
+                background-color: rgba(255, 255, 255, 0.1);
+            }
+        }
+    }
+    &-title{
+        font-weight: 700;
+        font-size: 144px;
+        line-height: .83;
+        letter-spacing: -0.06em;
+        @media #{$xl}{
+            font-size: 125px;
+        }
+        @media #{$lg}{
+            font-size: 110px;
+        }
+        @media #{$md}{
+            font-size: 100px;
+        }
+        @media #{$xs}{
+            font-size: 55px;
+        }
+        &.white-style{
+            color: var(--tp-common-px-white);
+        }
+        &.ff-thunder{
+            font-weight: 700;
+            font-size: 350px;
+            line-height: .74;
+            letter-spacing: -0.01em;
+            color: var(--tp-common-px-red);
+            font-family: var(--tp-ff-thunder);
+            @media #{$xl}{
+                font-size: 330px;
+            }
+            @media #{$lg}{
+                font-size: 300px;
+            }
+            @media #{$md}{
+                font-size: 230px;
+            }
+            @media #{$xs}{
+                font-size: 150px;
+                padding-bottom: 10px;
+            }
+            &.fs-100{
+                font-weight: 600;
+                font-size: 100px;
+                line-height: .9;
+                letter-spacing: -0.01em;
+                text-transform: uppercase;
+                color: var(--tp-common-px-black);
+                @media #{$md}{
+                    font-size: 75px;
+                }
+                @media #{$xs}{
+                    font-size: 60px;
+                }
+            }
+            &.fs-130{
+                font-weight: 600;
+                font-size: 130px;
+                letter-spacing: -0.01em;
+                text-transform: uppercase;
+                color: var(--tp-common-px-black);
+                @media #{$lg}{
+                    font-size: 75px;
+                }
+                @media #{$md}{
+                    font-size: 60px;
+                }
+                @media #{$xs}{
+                    font-size: 80px;
+                    padding-bottom: 0;
+                    margin-bottom: 0;
+                }
+            }
+            &.fs-80{
+                font-size: 80px;
+                font-weight: 500;
+                letter-spacing: -0.48px;
+                color: var(--tp-common-px-black);
+                font-family: var(--tp-ff-thundermed);
+            }
+        }
+        &.ff-inter{
+            font-weight: 600;
+            font-size: 130px;
+            line-height: .92;
+            letter-spacing: -0.06em;
+            text-transform: uppercase;
+            color: var(--tp-common-px-white);
+            font-family: var(--tp-ff-body);
+            @media #{$xxl}{
+                font-size: 100px;
+            }
+            @media #{$xl}{
+                font-size: 85px;
+            }
+            @media #{$lg}{
+                font-size: 70px;
+            }
+            @media #{$md}{
+                font-size: 85px;
+                & br{
+                    display: none;
+                }
+            }
+            @media #{$xs}{
+                font-size: 40px;
+                & br{
+                    display: none;
+                }
+            }
+        }
+    }
+}

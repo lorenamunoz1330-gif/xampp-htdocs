@@ -1,0 +1,9 @@
+.hide {
+    display: none !important;
+}
+.field-user_pass {
+    display: none;
+}
+label[for="password"] {
+    display: none !important;
+}

@@ -1,0 +1,156 @@
+.hide{
+    display:none;
+}
+.color-picker-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.color-label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+.color-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.color-picker {
+    width: 50px;
+    height: 50px;
+    border: none;
+    cursor: pointer;
+}
+
+/* Style content*/
+.header {
+display: flex; 
+align-items: center;
+}
+
+.marcar-select {
+display: flex;
+}
+
+input#enableCustomization {
+width: 50px;
+}
+
+.Content1, .Content2 {
+display: flex;
+}
+
+.Content_logoMain, .Content_background, .Content_logoShirtCap, .color-picker-.container{ 
+width: 33%; 
+box-shadow: 2px 2px 4px 1px #0000003d !important;
+padding: 30px 10px !important;
+border-radius: 5px !important;
+margin: 10px;
+}
+
+.content_empty{ 
+width: 33%; 
+padding: 30px 10px !important;
+margin: 10px;
+}
+
+.color-picker-container{
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+}
+img.iniez_icono_image:hover {
+    transition: 1s;
+    transform: scale(1.2);
+}
+p.nota {
+    width: 71%;
+    margin: auto;
+    font-size: 13px;
+    line-height: 16px;
+    margin: 20px auto;
+}
+.color-picker {
+    width: 240px;
+    height: 45px;
+    border: none;
+    cursor: pointer;
+}
+h4.titul_secc {
+    text-transform: uppercase;
+}
+.disabled {
+    background: #919191 !important;
+    pointer-events: none;
+}
+/* Fin style content*/
+/* Menú lateral */
+.menu {
+    width: 250px;
+    height: 100vh; /* Ocupa toda la altura de la pantalla */
+    background: #ffffff;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    padding-left: 0px;
+}
+
+/* Estilos del logo */
+.menu img {
+    max-width: 80%;
+    margin: 15px 0px;
+    display: block;
+}
+/* Estilos de los enlaces */
+.menu li {
+    list-style: none;
+    text-align: left;
+    padding-left: 15px; /* Añade un espacio sin desbordar */
+}
+
+.menu li a {
+    display: block;
+    color: #b5b5b5;
+    text-decoration: none;
+    padding: 15px;
+    border-bottom: 1px solid white;
+    transition: background 0.3s;
+    cursor: pointer;
+    padding-left: 10px;
+    text-align: left;
+}
+
+.menu li a:hover {
+    background: #006633;
+    color: white;
+}
+
+/* Submenú (inicialmente oculto) */
+.submenu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: #ffffff;
+    display: none;
+}
+
+.submenu li a {
+    padding: 12px;
+    display: block;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Estilos del contenido */
+.contenido {
+    padding: 20px;
+}

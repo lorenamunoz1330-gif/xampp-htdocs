@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Conexión WebSocket</title>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+</head>
+<body>
+  <h1>Conexión WebSocket</h1>
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+<script>
+  const socket = io('https://mundialdenegociosaltipal.com:3100', {
+    transports: ['websocket', 'polling'],
+    secure: true
+  });
+
+  socket.on('connect', () => {
+    console.log('✅ Conectado al servidor WebSocket');
+  });
+
+  socket.on('mensaje', (msg) => {
+    alert(msg);
+  });
+
+  socket.on('connect_error', (err) => {
+    console.error('❌ Error de conexión:', err.message);
+  });
+</script>
+
+</body>
+</html>
+///botonPresionado   {"button":"0": "isOn":true}

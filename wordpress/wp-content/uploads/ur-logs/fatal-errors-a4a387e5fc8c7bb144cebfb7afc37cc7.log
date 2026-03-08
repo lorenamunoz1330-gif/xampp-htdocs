@@ -1,0 +1,120 @@
+2025-10-01T19:15:39-05:00 CRITICAL Uncaught Exception: FPDF error: Incorrect font definition file name: fpdf186/fonts/Montserrat-Regular.php in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php:267
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(456): FPDF->Error('Incorrect font ...')
+#1 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\genfar-certificados.php(32): FPDF->AddFont('montserrat', '', 'fpdf186/fonts/M...')
+#2 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(324): generar_certificado_pdf('')
+#3 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(348): WP_Hook->apply_filters(NULL, Array)
+#4 C:\xampp\htdocs\wordpress\wp-includes\plugin.php(517): WP_Hook->do_action(Array)
+#5 C:\xampp\htdocs\wordpress\wp-includes\template-loader.php(13): do_action('template_redire...')
+#6 C:\xampp\htdocs\wordpress\wp-blog-header.php(19): require_once('C:\\xampp\\htdocs...')
+#7 C:\xampp\htdocs\wordpress\index.php(17): require('C:\\xampp\\htdocs...')
+#8 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php on line 267
+
+2025-10-01T19:15:39-05:00 CRITICAL Uncaught Exception: FPDF error: Incorrect font definition file name: fpdf186/fonts/Montserrat-Regular.php in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php:267
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(456): FPDF->Error('Incorrect font ...')
+#1 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\genfar-certificados.php(32): FPDF->AddFont('montserrat', '', 'fpdf186/fonts/M...')
+#2 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(324): generar_certificado_pdf('')
+#3 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(348): WP_Hook->apply_filters(NULL, Array)
+#4 C:\xampp\htdocs\wordpress\wp-includes\plugin.php(517): WP_Hook->do_action(Array)
+#5 C:\xampp\htdocs\wordpress\wp-includes\template-loader.php(13): do_action('template_redire...')
+#6 C:\xampp\htdocs\wordpress\wp-blog-header.php(19): require_once('C:\\xampp\\htdocs...')
+#7 C:\xampp\htdocs\wordpress\index.php(17): require('C:\\xampp\\htdocs...')
+#8 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php on line 267
+
+2025-10-01T19:16:04-05:00 CRITICAL Uncaught Exception: FPDF error: Incorrect font definition file name: fpdf186/fonts/Montserrat-Regular.php in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php:267
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(456): FPDF->Error('Incorrect font ...')
+#1 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\genfar-certificados.php(32): FPDF->AddFont('montserrat', '', 'fpdf186/fonts/M...')
+#2 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(324): generar_certificado_pdf('')
+#3 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(348): WP_Hook->apply_filters(NULL, Array)
+#4 C:\xampp\htdocs\wordpress\wp-includes\plugin.php(517): WP_Hook->do_action(Array)
+#5 C:\xampp\htdocs\wordpress\wp-includes\template-loader.php(13): do_action('template_redire...')
+#6 C:\xampp\htdocs\wordpress\wp-blog-header.php(19): require_once('C:\\xampp\\htdocs...')
+#7 C:\xampp\htdocs\wordpress\index.php(17): require('C:\\xampp\\htdocs...')
+#8 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php on line 267
+
+2025-10-01T19:16:04-05:00 CRITICAL Uncaught Exception: FPDF error: Incorrect font definition file name: fpdf186/fonts/Montserrat-Regular.php in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php:267
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(456): FPDF->Error('Incorrect font ...')
+#1 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\genfar-certificados.php(32): FPDF->AddFont('montserrat', '', 'fpdf186/fonts/M...')
+#2 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(324): generar_certificado_pdf('')
+#3 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(348): WP_Hook->apply_filters(NULL, Array)
+#4 C:\xampp\htdocs\wordpress\wp-includes\plugin.php(517): WP_Hook->do_action(Array)
+#5 C:\xampp\htdocs\wordpress\wp-includes\template-loader.php(13): do_action('template_redire...')
+#6 C:\xampp\htdocs\wordpress\wp-blog-header.php(19): require_once('C:\\xampp\\htdocs...')
+#7 C:\xampp\htdocs\wordpress\index.php(17): require('C:\\xampp\\htdocs...')
+#8 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php on line 267
+
+2025-10-01T19:16:50-05:00 CRITICAL Uncaught Exception: FPDF error: Incorrect font definition file name: fpdf186/font/Montserrat-Regular.php in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php:267
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(456): FPDF->Error('Incorrect font ...')
+#1 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\genfar-certificados.php(32): FPDF->AddFont('montserrat', '', 'fpdf186/font/Mo...')
+#2 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(324): generar_certificado_pdf('')
+#3 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(348): WP_Hook->apply_filters(NULL, Array)
+#4 C:\xampp\htdocs\wordpress\wp-includes\plugin.php(517): WP_Hook->do_action(Array)
+#5 C:\xampp\htdocs\wordpress\wp-includes\template-loader.php(13): do_action('template_redire...')
+#6 C:\xampp\htdocs\wordpress\wp-blog-header.php(19): require_once('C:\\xampp\\htdocs...')
+#7 C:\xampp\htdocs\wordpress\index.php(17): require('C:\\xampp\\htdocs...')
+#8 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php on line 267
+
+2025-10-01T19:16:50-05:00 CRITICAL Uncaught Exception: FPDF error: Incorrect font definition file name: fpdf186/font/Montserrat-Regular.php in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php:267
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(456): FPDF->Error('Incorrect font ...')
+#1 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\genfar-certificados.php(32): FPDF->AddFont('montserrat', '', 'fpdf186/font/Mo...')
+#2 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(324): generar_certificado_pdf('')
+#3 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(348): WP_Hook->apply_filters(NULL, Array)
+#4 C:\xampp\htdocs\wordpress\wp-includes\plugin.php(517): WP_Hook->do_action(Array)
+#5 C:\xampp\htdocs\wordpress\wp-includes\template-loader.php(13): do_action('template_redire...')
+#6 C:\xampp\htdocs\wordpress\wp-blog-header.php(19): require_once('C:\\xampp\\htdocs...')
+#7 C:\xampp\htdocs\wordpress\index.php(17): require('C:\\xampp\\htdocs...')
+#8 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php on line 267
+
+2025-10-01T19:20:00-05:00 CRITICAL Uncaught Exception: FPDF error: Font file not found: C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186/font/Montserrat-Bold.z in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php:267
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(1613): FPDF->Error('Font file not f...')
+#1 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(1847): FPDF->_putfonts()
+#2 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(1903): FPDF->_putresources()
+#3 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(284): FPDF->_enddoc()
+#4 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(988): FPDF->Close()
+#5 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\genfar-certificados.php(57): FPDF->Output('D', 'Certificado_Kar...')
+#6 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(324): generar_certificado_pdf('')
+#7 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(348): WP_Hook->apply_filters(NULL, Array)
+#8 C:\xampp\htdocs\wordpress\wp-includes\plugin.php(517): WP_Hook->do_action(Array)
+#9 C:\xampp\htdocs\wordpress\wp-includes\template-loader.php(13): do_action('template_redire...')
+#10 C:\xampp\htdocs\wordpress\wp-blog-header.php(19): require_once('C:\\xampp\\htdocs...')
+#11 C:\xampp\htdocs\wordpress\index.php(17): require('C:\\xampp\\htdocs...')
+#12 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php on line 267
+
+2025-10-01T19:20:00-05:00 CRITICAL Uncaught Exception: FPDF error: Font file not found: C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186/font/Montserrat-Bold.z in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php:267
+Stack trace:
+#0 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(1613): FPDF->Error('Font file not f...')
+#1 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(1847): FPDF->_putfonts()
+#2 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(1903): FPDF->_putresources()
+#3 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(284): FPDF->_enddoc()
+#4 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php(988): FPDF->Close()
+#5 C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\genfar-certificados.php(57): FPDF->Output('D', 'Certificado_Kar...')
+#6 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(324): generar_certificado_pdf('')
+#7 C:\xampp\htdocs\wordpress\wp-includes\class-wp-hook.php(348): WP_Hook->apply_filters(NULL, Array)
+#8 C:\xampp\htdocs\wordpress\wp-includes\plugin.php(517): WP_Hook->do_action(Array)
+#9 C:\xampp\htdocs\wordpress\wp-includes\template-loader.php(13): do_action('template_redire...')
+#10 C:\xampp\htdocs\wordpress\wp-blog-header.php(19): require_once('C:\\xampp\\htdocs...')
+#11 C:\xampp\htdocs\wordpress\index.php(17): require('C:\\xampp\\htdocs...')
+#12 {main}
+  thrown in C:\xampp\htdocs\wordpress\wp-content\plugins\genfar-certificados\fpdf186\fpdf.php on line 267
+
+2025-10-06T15:11:48-05:00 CRITICAL Unterminated comment starting line 207 in C:\xampp\htdocs\wordpress\wp-content\plugins\Online-registrations-exporter\Online-registrations-exporter.php on line 207
+
+2025-10-06T15:11:48-05:00 CRITICAL Unterminated comment starting line 207 in C:\xampp\htdocs\wordpress\wp-content\plugins\Online-registrations-exporter\Online-registrations-exporter.php on line 207
+
+2025-10-06T15:12:26-05:00 CRITICAL Unterminated comment starting line 207 in C:\xampp\htdocs\wordpress\wp-content\plugins\Online-registrations-exporter\Online-registrations-exporter.php on line 207
+
+2025-10-06T15:12:26-05:00 CRITICAL Unterminated comment starting line 207 in C:\xampp\htdocs\wordpress\wp-content\plugins\Online-registrations-exporter\Online-registrations-exporter.php on line 207
+

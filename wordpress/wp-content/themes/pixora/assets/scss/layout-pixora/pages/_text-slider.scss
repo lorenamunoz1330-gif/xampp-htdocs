@@ -1,0 +1,113 @@
+@use '../../utils' as *;
+
+/*----------------------------------------*/
+/*  7.7 text slider css
+/*----------------------------------------*/
+
+.px-text-slider{
+    &-item{
+        & > span{
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 1;
+            letter-spacing: -0.06em;
+            text-transform: uppercase;
+            color: var(--tp-common-px-white);
+        }
+    }
+    &-style-3{
+        border-top: 1px solid rgba(30, 30, 30, 0.1);
+        border-bottom: 1px solid rgba(30, 30, 30, 0.1);
+        & .px-text-slider-item span {
+            color: var(--tp-common-px-black);
+        }
+    }
+    &-style-5{
+        & .px-text-slider-item > span {
+            font-weight: 700;
+            font-size: 140px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: uppercase;
+            color: var(--tp-common-px-white);
+            font-family: var(--tp-ff-thunder);
+            @media #{$lg,$md} {
+                font-size: 100px;
+            }
+            @media #{$xs} {
+                font-size: 70px;
+            }
+        }
+        & .px-btn-zikzak {
+            font-size: 24px;
+            transform: translateY(-15px);
+            color: var(--tp-common-px-orange);
+            font-family: var(--tp-ff-thunder);
+        }
+    }
+    &-mt{
+        position: relative;
+        z-index: -1;
+        transform: translateY(-300px);
+        @media #{$lg} {
+            transform: translateY(-112px);
+        }
+        @media #{$md} {
+            transform: translateY(-200px);
+        }
+        @media #{$xs} {
+            transform: translateY(0);
+        }
+    }
+}
+
+.px-text-inner{
+    &-slider{
+        & .px-hero-6-text span {
+            color: var(--tp-common-px-red);
+            font-family: var(--tp-ff-thunder);
+        }
+    }
+    &-studio{
+        & .studio-hero-banner-text {
+            & span{
+                color: var(--tp-common-px-white);
+            }
+        }
+    }
+}
+
+.px-line-shape{
+    line-height: 1;
+    & span{
+        height: 10px;
+        width: 100%;
+        display: inline-block;
+        background-color: #FF5933;
+    }
+    & span{
+        &:nth-child(2){
+            margin-top: 8px;
+            height: 9px;
+        }
+        &:nth-child(3){
+            height: 6px;
+        }
+        &:nth-child(4){
+            height: 4px;
+        }
+        &:nth-child(5){
+            height: 2px;
+            display: inline-block;
+            transform: translateY(-4px);
+        }
+    }
+    &.px-line-black{
+        & span{
+            background-color: var(--tp-common-px-black);
+        }
+    }
+    &.m-2-top{
+        margin-top: -2px;
+    }
+}

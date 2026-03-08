@@ -1,0 +1,114 @@
+@use '../../utils' as *;
+/*----------------------------------------*/
+/*  5.4 Blog css
+/*----------------------------------------*/
+.px-blog{
+    &-category{
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: -0.03em;
+        color: var(--tp-common-black);
+    }
+    &-title{
+        margin-bottom: 0;
+        font-weight: 500;
+        font-size: 46px;
+        font-family: var(--tp-ff-thundermed);
+        & a:hover{
+            color: var(--tp-common-px-red);
+        }
+        @media #{$xl}{
+            font-size: 35px;
+        }
+        @media #{$lg,$xs}{
+            font-size: 35px;
+        }
+    }
+    &-meta{
+        font-weight: 500;
+        font-size: 14px;
+        letter-spacing: -0.03em;
+        color: rgba(30, 30, 30, 0.5)
+    }
+    &-thumb{
+        overflow: hidden;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        & img{
+            border-radius: 10px;
+        }
+    }
+    &-area{
+        @media #{$lg,$md,$xs}{
+            padding-top: 80px;
+            padding-bottom: 0;
+        }
+    }
+}
+
+.in-blog{
+    &-hero{
+        &-title{
+            font-size: 275px;
+            font-weight: 700;
+            line-height: .8;
+            letter-spacing: -2.8px;
+            text-transform: uppercase;
+            color: var(--tp-common-black);
+            font-family: var(--tp-ff-thunder);
+        }
+        &-ptb{
+            padding-top: 200px;
+        }
+    }
+    &-list{
+        &-category{
+            & span{
+                display: inline-flex;
+                padding: 12px 30px;
+                font-size: 15px;
+                font-weight: 500;
+                line-height: 1;
+                background: #F5F5F5;
+                letter-spacing: -0.2px;
+                text-transform: uppercase;
+                color: var(--tp-common-black);
+            }
+            &-wrap{
+                padding: 5px 0;
+                margin-bottom: 60px;
+                border-top: 1px solid rgba(30, 30, 30, 0.08);
+                border-bottom: 1px solid rgba(30, 30, 30, 0.08);
+            }
+        }
+        &-search{
+            position: relative;
+            & input{
+                width: 100%;
+                border: 0;
+                height: 40px;
+                background-color: transparent;
+                &:focus{
+                    border-color: 0;
+                }
+            }
+            & button{
+                position: absolute;
+                top: 50%;
+                right: 0;
+                transform: translateY(-50%);
+            }
+        }
+    }
+}
+
+.px-postbox{
+    &-style{
+        & .sidebar-widget-author-img{
+            & img{
+                height: 60px;
+                width: 60px;
+            }
+        }
+    }
+}

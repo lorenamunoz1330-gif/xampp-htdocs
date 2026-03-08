@@ -1,0 +1,84 @@
+222:54:54 => Array
+(
+    [application_number] => EZP-20251110224010
+    [nombre_completo] => Lorena Muñoz
+    [cargo] => Desarrolladora XR
+    [empresa] => Ezphera Tech
+    [telefono] => +57 3101234567
+    [email] => lorena@ezphera.com
+    [proyecto_especifico] => Avatar digital para ferias
+    [presupuesto_aprobado] => Sí
+    [fecha_critica] => 2025-11-15
+    [interes_explicito] => Alto
+    [valoracion_interes] => 9
+    [lead_score] => 92
+    [comentario_cualitativo] => El cliente mostró alto interés y encaje tecnológico
+)
+
+22:58:47 => Array
+(
+    [application_number] => EZP-20251110224636
+    [fecha_insercion] => 2025-11-10 22:46:36
+    [estado] => nuevo
+)
+
+2025-11-11 02:43:50 => Array
+(
+    [application_number] => EZP-20251110214348
+    [fecha_insercion] => 2025-11-10 21:43:50
+    [estado] => nuevo
+)
+
+2025-11-11 02:47:11 => Array
+(
+    [application_number] => EZP-20251110214709
+    [fecha_insercion] => 2025-11-10 21:47:11
+    [estado] => nuevo
+)
+
+2025-11-11 03:16:24 => Array
+(
+    [application_number] => EZP-20251111031618
+    [fecha_insercion] => 2025-11-11 03:16:20
+    [estado] => nuevo
+)
+
+2025-11-11 03:29:21 => Array
+(
+    [application_number] => EZP-20251110222918
+    [fecha_insercion] => 2025-11-10 22:29:22
+    [estado] => nuevo
+)
+
+2025-11-11 03:29:34 => Array
+(
+    [application_number] => EZP-20251110222918
+    [correo] => lorenaf@gmail.com
+)
+
+2025-11-11 03:33:46 => Array
+(
+    [application_number] => EZP-20251110222918
+    [correo] => lorenaf@gmail.com
+)
+
+2025-11-11 03:35:45 => Array
+(
+    [application_number] => EZP-20251110223543
+    [fecha_insercion] => 2025-11-10 22:35:46
+    [estado] => nuevo
+)
+
+2025-11-11 03:36:03 => Array
+(
+    [application_number] => EZP-20251110223543
+    [email] => lorenaf@gmail.com
+)
+
+2025-11-11 13:18:50 => Array
+(
+    [application_number] => EZP-20251111131849
+    [fecha_insercion] => 2025-11-11 13:18:51
+    [estado] => nuevo
+)
+

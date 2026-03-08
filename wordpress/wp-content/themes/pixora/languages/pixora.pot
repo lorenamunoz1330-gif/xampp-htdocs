@@ -1,0 +1,1452 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Pixora\n"
+"POT-Creation-Date: 2025-11-04 10:59+0600\n"
+"PO-Revision-Date: 2025-11-04 10:58+0600\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"X-Generator: Poedit 3.5\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: style.css\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.min.js\n"
+
+#: 404.php:14
+msgid "Oops!"
+msgstr ""
+
+#: 404.php:15 inc/kirki-customizer.php:988
+msgid "Something went Wrong..."
+msgstr ""
+
+#: 404.php:16
+msgid "Back To Home"
+msgstr ""
+
+#: 404.php:17
+msgid "Sorry, we couldn't find your page."
+msgstr ""
+
+#: 404.php:35
+msgid "Error 404"
+msgstr ""
+
+#: comments.php:16
+msgid "Comment"
+msgid_plural "Comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:36
+msgid "Previous"
+msgstr ""
+
+#: comments.php:37
+msgid "Next"
+msgstr ""
+
+#: comments.php:70
+msgid ""
+"Save my name, email, and website in this browser for the next time I comment."
+msgstr ""
+
+#: comments.php:87 comments.php:88 comments.php:100
+msgid "Submit Comment"
+msgstr ""
+
+#: comments.php:97
+msgid "Leave a Reply"
+msgstr ""
+
+#: comments.php:98
+#, php-format
+msgid "Leave a Reply to %s"
+msgstr ""
+
+#: comments.php:99
+msgid "Cancel reply"
+msgstr ""
+
+#: comments.php:133
+msgid "Reply"
+msgstr ""
+
+#: comments.php:139 inc/common/comments-form-list.php:82
+msgid "Pingback:"
+msgstr ""
+
+#: comments.php:158 inc/common/comments-form-list.php:108
+msgid "Your comment is awaiting moderation."
+msgstr ""
+
+#: functions.php:49
+msgid "Main Menu"
+msgstr ""
+
+#: functions.php:275
+msgid "Search ...."
+msgstr ""
+
+#: functions.php:413
+msgid "Fancy Border"
+msgstr ""
+
+#: functions.php:426
+msgid "Hero Banner"
+msgstr ""
+
+#: functions.php:427
+msgctxt "Block pattern description"
+msgid "A full-width hero banner with heading and button."
+msgstr ""
+
+#: header.php:47
+msgid "Loading"
+msgstr ""
+
+#: inc/add_plugin.php:30
+msgid "Elementor Page Builder"
+msgstr ""
+
+#: inc/add_plugin.php:35
+msgid "Breadcrumb NavXT"
+msgstr ""
+
+#: inc/add_plugin.php:40
+msgid "WP Classic Editor"
+msgstr ""
+
+#: inc/add_plugin.php:45
+msgid "Pixora Core "
+msgstr ""
+
+#: inc/add_plugin.php:52
+msgid "Pure Metafields"
+msgstr ""
+
+#: inc/add_plugin.php:57
+msgid "Contact Form 7"
+msgstr ""
+
+#: inc/add_plugin.php:62
+msgid "One Click Demo Import"
+msgstr ""
+
+#: inc/add_plugin.php:67
+msgid "Kirki Customizer Framework"
+msgstr ""
+
+#: inc/add_plugin.php:83 inc/class-tgm-plugin-activation.php:97
+msgid "Install Required Plugins"
+msgstr ""
+
+#: inc/add_plugin.php:84 inc/class-tgm-plugin-activation.php:98
+msgid "Install Plugins"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: inc/add_plugin.php:85 inc/class-tgm-plugin-activation.php:100
+#, php-format
+msgid "Installing Plugin: %s"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: inc/add_plugin.php:86 inc/class-tgm-plugin-activation.php:102
+#, php-format
+msgid "Updating Plugin: %s"
+msgstr ""
+
+#: inc/add_plugin.php:87 inc/class-tgm-plugin-activation.php:103
+msgid "Something went wrong with the plugin API."
+msgstr ""
+
+#. translators: 1: plugin name(s).
+#: inc/add_plugin.php:89 inc/class-tgm-plugin-activation.php:106
+#, php-format
+msgid "This theme requires the following plugin: %1$s."
+msgid_plural "This theme requires the following plugins: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: inc/add_plugin.php:94 inc/class-tgm-plugin-activation.php:112
+#, php-format
+msgid "This theme recommends the following plugin: %1$s."
+msgid_plural "This theme recommends the following plugins: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: inc/add_plugin.php:99 inc/class-tgm-plugin-activation.php:118
+#, php-format
+msgid ""
+"The following plugin needs to be updated to its latest version to ensure "
+"maximum compatibility with this theme: %1$s."
+msgid_plural ""
+"The following plugins need to be updated to their latest version to ensure "
+"maximum compatibility with this theme: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: inc/add_plugin.php:104 inc/class-tgm-plugin-activation.php:124
+#, php-format
+msgid "There is an update available for: %1$s."
+msgid_plural "There are updates available for the following plugins: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: inc/add_plugin.php:109 inc/class-tgm-plugin-activation.php:130
+#, php-format
+msgid "The following required plugin is currently inactive: %1$s."
+msgid_plural "The following required plugins are currently inactive: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: inc/add_plugin.php:114 inc/class-tgm-plugin-activation.php:136
+#, php-format
+msgid "The following recommended plugin is currently inactive: %1$s."
+msgid_plural "The following recommended plugins are currently inactive: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/add_plugin.php:119 inc/class-tgm-plugin-activation.php:141
+msgid "Begin installing plugin"
+msgid_plural "Begin installing plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/add_plugin.php:124 inc/class-tgm-plugin-activation.php:146
+msgid "Begin updating plugin"
+msgid_plural "Begin updating plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/add_plugin.php:129 inc/class-tgm-plugin-activation.php:151
+msgid "Begin activating plugin"
+msgid_plural "Begin activating plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/add_plugin.php:133 inc/class-tgm-plugin-activation.php:155
+msgid "Return to Required Plugins Installer"
+msgstr ""
+
+#: inc/add_plugin.php:134 inc/class-tgm-plugin-activation.php:157
+#: inc/class-tgm-plugin-activation.php:2478
+msgid "Plugin activated successfully."
+msgstr ""
+
+#: inc/add_plugin.php:135 inc/class-tgm-plugin-activation.php:158
+#: inc/class-tgm-plugin-activation.php:2271
+msgid "The following plugin was activated successfully:"
+msgid_plural "The following plugins were activated successfully:"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name.
+#: inc/add_plugin.php:136 inc/class-tgm-plugin-activation.php:160
+#, php-format
+msgid "No action taken. Plugin %1$s was already active."
+msgstr ""
+
+#. translators: 1: plugin name.
+#: inc/add_plugin.php:137 inc/class-tgm-plugin-activation.php:162
+#, php-format
+msgid ""
+"Plugin not activated. A higher version of %s is needed for this theme. "
+"Please update the plugin."
+msgstr ""
+
+#. translators: 1: dashboard link.
+#: inc/add_plugin.php:138 inc/class-tgm-plugin-activation.php:164
+#, php-format
+msgid "All plugins installed and activated successfully. %1$s"
+msgstr ""
+
+#: inc/add_plugin.php:139 inc/class-tgm-plugin-activation.php:165
+msgid "Dismiss this notice"
+msgstr ""
+
+#: inc/add_plugin.php:140 inc/class-tgm-plugin-activation.php:166
+msgid ""
+"There are one or more required or recommended plugins to install, update or "
+"activate."
+msgstr ""
+
+#: inc/add_plugin.php:141 inc/class-tgm-plugin-activation.php:167
+msgid "Please contact the administrator of this site for help."
+msgstr ""
+
+#: inc/class-navwalker.php:383
+msgid "Home"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:156
+#: inc/class-tgm-plugin-activation.php:511
+#: inc/class-tgm-plugin-activation.php:1852
+#: inc/class-tgm-plugin-activation.php:2899
+msgid "Return to the Dashboard"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:291
+msgid "This plugin needs to be updated to be compatible with your theme."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:292
+msgid "Update Required"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:603
+msgid ""
+"The remote plugin package does not contain a folder with the desired slug "
+"and renaming did not work."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:603
+#: inc/class-tgm-plugin-activation.php:606
+msgid ""
+"Please contact the plugin provider and ask them to package their plugin "
+"according to the WordPress guidelines."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:606
+msgid ""
+"The remote plugin package consists of more than one file, but the files are "
+"not packaged in a folder."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:764
+#: inc/class-tgm-plugin-activation.php:2267
+msgctxt "plugin A *and* plugin B"
+msgid "and"
+msgstr ""
+
+#. translators: %s: version number
+#: inc/class-tgm-plugin-activation.php:1332
+#, php-format
+msgid "TGMPA v%s"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1592
+msgid "Required"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1595
+msgid "Recommended"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1611
+msgid "WordPress Repository"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1614
+msgid "External Source"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1617
+msgid "Pre-Packaged"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1634
+msgid "Not Installed"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1638
+msgid "Installed But Not Activated"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1640
+msgid "Active"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1646
+msgid "Required Update not Available"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1649
+msgid "Requires Update"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1652
+msgid "Update recommended"
+msgstr ""
+
+#. translators: 1: install status, 2: update status
+#: inc/class-tgm-plugin-activation.php:1661
+#, php-format
+msgctxt "Install/Update Status"
+msgid "%1$s, %2$s"
+msgstr ""
+
+#. translators: 1: number of plugins.
+#: inc/class-tgm-plugin-activation.php:1707
+#, php-format
+msgctxt "plugins"
+msgid "All <span class=\"count\">(%s)</span>"
+msgid_plural "All <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of plugins.
+#: inc/class-tgm-plugin-activation.php:1711
+#, php-format
+msgid "To Install <span class=\"count\">(%s)</span>"
+msgid_plural "To Install <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of plugins.
+#: inc/class-tgm-plugin-activation.php:1715
+#, php-format
+msgid "Update Available <span class=\"count\">(%s)</span>"
+msgid_plural "Update Available <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of plugins.
+#: inc/class-tgm-plugin-activation.php:1719
+#, php-format
+msgid "To Activate <span class=\"count\">(%s)</span>"
+msgid_plural "To Activate <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/class-tgm-plugin-activation.php:1801
+msgctxt "as in: \"version nr unknown\""
+msgid "unknown"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1809
+msgid "Installed version:"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1817
+msgid "Minimum required version:"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1829
+msgid "Available version:"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1852
+msgid "No plugins to install, update or activate."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1866
+msgid "Plugin"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1867
+msgid "Source"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1868
+msgid "Type"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1872
+msgid "Version"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:1873
+msgid "Status"
+msgstr ""
+
+#. translators: %2$s: plugin name in screen reader markup
+#: inc/class-tgm-plugin-activation.php:1922
+#, php-format
+msgid "Install %2$s"
+msgstr ""
+
+#. translators: %2$s: plugin name in screen reader markup
+#: inc/class-tgm-plugin-activation.php:1927
+#, php-format
+msgid "Update %2$s"
+msgstr ""
+
+#. translators: %2$s: plugin name in screen reader markup
+#: inc/class-tgm-plugin-activation.php:1933
+#, php-format
+msgid "Activate %2$s"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2003
+msgid "Upgrade message from the plugin author:"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2036
+msgid "Install"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2042
+msgid "Update"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2045
+msgid "Activate"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2076
+msgid "No plugins were selected to be installed. No action taken."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2078
+msgid "No plugins were selected to be updated. No action taken."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2119
+msgid "No plugins are available to be installed at this time."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2121
+msgid "No plugins are available to be updated at this time."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2227
+msgid "No plugins were selected to be activated. No action taken."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2253
+msgid "No plugins are available to be activated at this time."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2477
+msgid "Plugin activation failed."
+msgstr ""
+
+#. translators: 1: plugin name, 2: action number 3: total number of actions.
+#: inc/class-tgm-plugin-activation.php:2817
+#, php-format
+msgid "Updating Plugin %1$s (%2$d/%3$d)"
+msgstr ""
+
+#. translators: 1: plugin name, 2: error message.
+#: inc/class-tgm-plugin-activation.php:2820
+#, php-format
+msgid "An error occurred while installing %1$s: <strong>%2$s</strong>."
+msgstr ""
+
+#. translators: 1: plugin name.
+#: inc/class-tgm-plugin-activation.php:2822
+#, php-format
+msgid "The installation of %1$s failed."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2826
+msgid ""
+"The installation and activation process is starting. This process may take a "
+"while on some hosts, so please be patient."
+msgstr ""
+
+#. translators: 1: plugin name.
+#: inc/class-tgm-plugin-activation.php:2828
+#, php-format
+msgid "%1$s installed and activated successfully."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2829
+msgid "All installations and activations have been completed."
+msgstr ""
+
+#. translators: 1: plugin name, 2: action number 3: total number of actions.
+#: inc/class-tgm-plugin-activation.php:2831
+#, php-format
+msgid "Installing and Activating Plugin %1$s (%2$d/%3$d)"
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2834
+msgid ""
+"The installation process is starting. This process may take a while on some "
+"hosts, so please be patient."
+msgstr ""
+
+#. translators: 1: plugin name.
+#: inc/class-tgm-plugin-activation.php:2836
+#, php-format
+msgid "%1$s installed successfully."
+msgstr ""
+
+#: inc/class-tgm-plugin-activation.php:2837
+msgid "All installations have been completed."
+msgstr ""
+
+#. translators: 1: plugin name, 2: action number 3: total number of actions.
+#: inc/class-tgm-plugin-activation.php:2839
+#, php-format
+msgid "Installing Plugin %1$s (%2$d/%3$d)"
+msgstr ""
+
+#: inc/common/comments-form-list.php:16
+msgid "Your name"
+msgstr ""
+
+#: inc/common/comments-form-list.php:24
+msgid "Your email"
+msgstr ""
+
+#: inc/common/comments-form-list.php:31
+msgid "Your website url"
+msgstr ""
+
+#: inc/common/comments-form-list.php:102
+msgid "at"
+msgstr ""
+
+#: inc/common/pixora-breadcrumb.php:24 inc/common/pixora-breadcrumb.php:27
+msgid "Blog"
+msgstr ""
+
+#: inc/common/pixora-breadcrumb.php:36
+msgid "Search Results for : "
+msgstr ""
+
+#: inc/common/pixora-breadcrumb.php:38
+msgid "Page not Found"
+msgstr ""
+
+#: inc/common/pixora-scripts.php:80
+msgctxt "Google font: on or off"
+msgid "on"
+msgstr ""
+
+#: inc/common/pixora-widgets.php:14
+msgid "Blog Sidebar"
+msgstr ""
+
+#: inc/common/pixora-widgets.php:16
+msgid "Set Your Blog Widget"
+msgstr ""
+
+#: inc/kirki-customizer.php:8
+msgid "Pixora Customizer"
+msgstr ""
+
+#: inc/kirki-customizer.php:9
+msgid "pixora Theme Customizer."
+msgstr ""
+
+#: inc/kirki-customizer.php:19
+msgid "Theme Settings"
+msgstr ""
+
+#: inc/kirki-customizer.php:20
+msgid "Theme Controls."
+msgstr ""
+
+#: inc/kirki-customizer.php:29
+msgid "Header Sticky Switcher"
+msgstr ""
+
+#: inc/kirki-customizer.php:30
+msgid "Header Sticky On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:34 inc/kirki-customizer.php:48
+#: inc/kirki-customizer.php:61 inc/kirki-customizer.php:77
+#: inc/kirki-customizer.php:159 inc/kirki-customizer.php:224
+#: inc/kirki-customizer.php:349 inc/kirki-customizer.php:413
+#: inc/kirki-customizer.php:489 inc/kirki-customizer.php:596
+#: inc/kirki-customizer.php:1246
+msgid "Enable"
+msgstr ""
+
+#: inc/kirki-customizer.php:35 inc/kirki-customizer.php:49
+#: inc/kirki-customizer.php:62 inc/kirki-customizer.php:78
+#: inc/kirki-customizer.php:160 inc/kirki-customizer.php:225
+#: inc/kirki-customizer.php:350 inc/kirki-customizer.php:414
+#: inc/kirki-customizer.php:490 inc/kirki-customizer.php:597
+#: inc/kirki-customizer.php:1247
+msgid "Disable"
+msgstr ""
+
+#: inc/kirki-customizer.php:43
+msgid "Smooth Scroll Switcher"
+msgstr ""
+
+#: inc/kirki-customizer.php:44 inc/kirki-customizer.php:57
+#: inc/kirki-customizer.php:73
+msgid "Smooth Scroll On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:56
+msgid "Blur Overlay Switcher"
+msgstr ""
+
+#: inc/kirki-customizer.php:72
+msgid "Magic Cursor Switcher"
+msgstr ""
+
+#: inc/kirki-customizer.php:86
+msgid "Small Pointer Color"
+msgstr ""
+
+#: inc/kirki-customizer.php:87
+msgid "Select Color For Small Pointer"
+msgstr ""
+
+#: inc/kirki-customizer.php:103
+msgid "Big Pointer Color"
+msgstr ""
+
+#: inc/kirki-customizer.php:104 inc/kirki-customizer.php:120
+msgid "Select Color For Big Pointer"
+msgstr ""
+
+#: inc/kirki-customizer.php:119
+msgid "Text Color"
+msgstr ""
+
+#: inc/kirki-customizer.php:144
+msgid "Header Main Settings"
+msgstr ""
+
+#: inc/kirki-customizer.php:145
+msgid "Header Main Controls."
+msgstr ""
+
+#: inc/kirki-customizer.php:154
+msgid "Header Custom/Elementor Switch"
+msgstr ""
+
+#: inc/kirki-customizer.php:155
+msgid "Header Custom/Elementor On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:168
+msgid "Chose Header Style"
+msgstr ""
+
+#: inc/kirki-customizer.php:202
+msgid "Elementor Header Template"
+msgstr ""
+
+#: inc/kirki-customizer.php:204 inc/kirki-customizer.php:620
+#: inc/kirki-customizer.php:1290
+msgid "Choose an option"
+msgstr ""
+
+#: inc/kirki-customizer.php:219
+msgid "Header Right Switch"
+msgstr ""
+
+#: inc/kirki-customizer.php:220
+msgid "Header Right On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:239 inc/kirki-customizer.php:250
+msgid "Header Logo"
+msgstr ""
+
+#: inc/kirki-customizer.php:240
+msgid "Header Logo Settings."
+msgstr ""
+
+#: inc/kirki-customizer.php:251
+msgid "Theme Default/Primary Logo Here"
+msgstr ""
+
+#: inc/kirki-customizer.php:260 inc/kirki-customizer.php:318
+msgid "Logo Width"
+msgstr ""
+
+#: inc/kirki-customizer.php:298
+msgid "Offcanvas Settings"
+msgstr ""
+
+#: inc/kirki-customizer.php:299
+msgid "Offcanvas Controls."
+msgstr ""
+
+#: inc/kirki-customizer.php:308
+msgid "Offcanvas Logo"
+msgstr ""
+
+#: inc/kirki-customizer.php:344
+msgid "Offcanvas Content Switch"
+msgstr ""
+
+#: inc/kirki-customizer.php:345
+msgid "Offcanvas Content On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:358
+msgid "Offcanvas Title"
+msgstr ""
+
+#: inc/kirki-customizer.php:360 template-parts/offcanvas/offcanvas-1.php:14
+msgid "Hello There!"
+msgstr ""
+
+#: inc/kirki-customizer.php:375
+msgid "Offcanvas Content"
+msgstr ""
+
+#: inc/kirki-customizer.php:377 template-parts/offcanvas/offcanvas-1.php:15
+msgid "Lorem ipsum dolor sit amet, consectetur adipiscing elit, "
+msgstr ""
+
+#: inc/kirki-customizer.php:398
+msgid "Back To Top Settings"
+msgstr ""
+
+#: inc/kirki-customizer.php:399
+msgid "Back To Top Controls."
+msgstr ""
+
+#: inc/kirki-customizer.php:408
+msgid "Back To Top Switch"
+msgstr ""
+
+#: inc/kirki-customizer.php:409
+msgid "Back To Top On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:422
+msgid "Back To Top BG Color"
+msgstr ""
+
+#: inc/kirki-customizer.php:423
+msgid "You can change Back To Top bg color from here."
+msgstr ""
+
+#: inc/kirki-customizer.php:445
+msgid "Back To Top Icon Color"
+msgstr ""
+
+#: inc/kirki-customizer.php:446
+msgid "You can change Back To Top icon color from here."
+msgstr ""
+
+#: inc/kirki-customizer.php:474
+msgid "Preloader Settings"
+msgstr ""
+
+#: inc/kirki-customizer.php:475
+msgid "Preloader Controls."
+msgstr ""
+
+#: inc/kirki-customizer.php:484
+msgid "Preloader Switch"
+msgstr ""
+
+#: inc/kirki-customizer.php:485
+msgid "Preloader On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:498
+msgid "Background"
+msgstr ""
+
+#: inc/kirki-customizer.php:499
+msgid "Background conrols are pretty complex! (but useful if used properly)"
+msgstr ""
+
+#: inc/kirki-customizer.php:528 inc/kirki-customizer.php:657
+#: inc/kirki-customizer.php:672 inc/kirki-customizer.php:702
+#: inc/kirki-customizer.php:732
+msgid "Typography Control"
+msgstr ""
+
+#: inc/kirki-customizer.php:529 inc/kirki-customizer.php:673
+msgid "Set typography for desktop"
+msgstr ""
+
+#: inc/kirki-customizer.php:566
+msgid "Breadcrumb Settings"
+msgstr ""
+
+#: inc/kirki-customizer.php:567
+msgid "Breadcrumb Settings."
+msgstr ""
+
+#: inc/kirki-customizer.php:576
+msgid "Show Breadcrumb Globally"
+msgstr ""
+
+#: inc/kirki-customizer.php:577
+msgid "Breadcrumb On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:581
+msgid "Show"
+msgstr ""
+
+#: inc/kirki-customizer.php:582
+msgid "Hide"
+msgstr ""
+
+#: inc/kirki-customizer.php:591
+msgid "Breadcrumb Custom/Elementor Switch"
+msgstr ""
+
+#: inc/kirki-customizer.php:592
+msgid "Breadcrumb Custom/Elementor On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:618
+msgid "Elementor Breadcrumb Template"
+msgstr ""
+
+#: inc/kirki-customizer.php:636
+msgid "Choose Default Breadcrumb"
+msgstr ""
+
+#: inc/kirki-customizer.php:637
+msgid "Choose Breadcrumb For Single Blog Post page"
+msgstr ""
+
+#: inc/kirki-customizer.php:662
+msgid "Desktop"
+msgstr ""
+
+#: inc/kirki-customizer.php:663
+msgid "Tablet"
+msgstr ""
+
+#: inc/kirki-customizer.php:664
+msgid "Mobile"
+msgstr ""
+
+#: inc/kirki-customizer.php:703
+msgid "Set typography for tablet"
+msgstr ""
+
+#: inc/kirki-customizer.php:733
+msgid "Set typography for mobile"
+msgstr ""
+
+#: inc/kirki-customizer.php:763
+msgid "Breadcrumb Background"
+msgstr ""
+
+#: inc/kirki-customizer.php:764
+msgid "Background conrols for breadcrumb"
+msgstr ""
+
+#: inc/kirki-customizer.php:786
+msgid "Padding"
+msgstr ""
+
+#: inc/kirki-customizer.php:824
+msgid "Blog Settings"
+msgstr ""
+
+#: inc/kirki-customizer.php:825
+msgid "Blog Section Settings."
+msgstr ""
+
+#: inc/kirki-customizer.php:835
+msgid "Choose Blog Layout"
+msgstr ""
+
+#: inc/kirki-customizer.php:849
+msgid "Sidebar Controls"
+msgstr ""
+
+#: inc/kirki-customizer.php:854
+msgid "Right"
+msgstr ""
+
+#: inc/kirki-customizer.php:855
+msgid "Left"
+msgstr ""
+
+#: inc/kirki-customizer.php:856
+msgid "No Sidebar"
+msgstr ""
+
+#: inc/kirki-customizer.php:872
+msgid "Blog Read more Button On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:884
+msgid "Button Text"
+msgstr ""
+
+#: inc/kirki-customizer.php:886 template-parts/content-search.php:20
+#: template-parts/content.php:22
+msgid "Read More"
+msgstr ""
+
+#: inc/kirki-customizer.php:902
+msgid "Blog Category Meta On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:913
+msgid "Blog Author Meta On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:923
+msgid "Blog Date Meta On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:933
+msgid "Blog Tags Meta On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:943
+msgid "Single Blog Social Share"
+msgstr ""
+
+#: inc/kirki-customizer.php:958
+msgid "404 Page"
+msgstr ""
+
+#: inc/kirki-customizer.php:959
+msgid "404 Page Settings."
+msgstr ""
+
+#: inc/kirki-customizer.php:968
+msgid "Error Image"
+msgstr ""
+
+#: inc/kirki-customizer.php:969
+msgid "rror Image Here"
+msgstr ""
+
+#: inc/kirki-customizer.php:979
+msgid "Not Found Title"
+msgstr ""
+
+#: inc/kirki-customizer.php:999
+msgid "Not Found description"
+msgstr ""
+
+#: inc/kirki-customizer.php:1010
+msgid "Error Link Text"
+msgstr ""
+
+#: inc/kirki-customizer.php:1024
+msgid "Typography"
+msgstr ""
+
+#: inc/kirki-customizer.php:1025
+msgid "Typography Settings."
+msgstr ""
+
+#: inc/kirki-customizer.php:1034
+msgid "H1 Typography Control"
+msgstr ""
+
+#: inc/kirki-customizer.php:1035 inc/kirki-customizer.php:1059
+#: inc/kirki-customizer.php:1083 inc/kirki-customizer.php:1107
+#: inc/kirki-customizer.php:1131 inc/kirki-customizer.php:1155
+#: inc/kirki-customizer.php:1179 inc/kirki-customizer.php:1203
+msgid "The full set of options."
+msgstr ""
+
+#: inc/kirki-customizer.php:1058
+msgid "H2 Typography Control"
+msgstr ""
+
+#: inc/kirki-customizer.php:1082
+msgid "H3 Typography Control"
+msgstr ""
+
+#: inc/kirki-customizer.php:1106
+msgid "H4 Typography Control"
+msgstr ""
+
+#: inc/kirki-customizer.php:1130
+msgid "H5 Typography Control"
+msgstr ""
+
+#: inc/kirki-customizer.php:1154
+msgid "H6 Typography Control"
+msgstr ""
+
+#: inc/kirki-customizer.php:1178
+msgid "Body Typography Control"
+msgstr ""
+
+#: inc/kirki-customizer.php:1202
+msgid "Paragraph Typography Control"
+msgstr ""
+
+#: inc/kirki-customizer.php:1231 inc/tp-metabox.php:245
+msgid "Footer"
+msgstr ""
+
+#: inc/kirki-customizer.php:1232
+msgid "Footer Settings."
+msgstr ""
+
+#: inc/kirki-customizer.php:1241
+msgid "Footer Custom/Elementor Switch"
+msgstr ""
+
+#: inc/kirki-customizer.php:1242
+msgid "Footer Custom/Elementor On/Off"
+msgstr ""
+
+#: inc/kirki-customizer.php:1255
+msgid "Footer Layout Control"
+msgstr ""
+
+#: inc/kirki-customizer.php:1288
+msgid "Elementor Footer Template"
+msgstr ""
+
+#: inc/kirki-customizer.php:1305
+msgid "Footer Copyright"
+msgstr ""
+
+#: inc/kirki-customizer.php:1307 inc/template-helper.php:439
+msgid "© Copyright 2025 | Allright Reserved Pixora"
+msgstr ""
+
+#: inc/kirki-customizer.php:1319
+msgid "Theme Colors"
+msgstr ""
+
+#: inc/kirki-customizer.php:1320
+msgid "Theme Color Settings."
+msgstr ""
+
+#: inc/kirki-customizer.php:1329
+msgid "Color 1"
+msgstr ""
+
+#: inc/kirki-customizer.php:1330
+msgid "Choose Your Color 1"
+msgstr ""
+
+#: inc/kirki-customizer.php:1339
+msgid "Color 2"
+msgstr ""
+
+#: inc/kirki-customizer.php:1340
+msgid "Choose Your Color 2"
+msgstr ""
+
+#: inc/kirki-customizer.php:1349
+msgid "Color 3"
+msgstr ""
+
+#: inc/kirki-customizer.php:1350
+msgid "Choose Your Color 3"
+msgstr ""
+
+#: inc/kirki-customizer.php:1359
+msgid "Color 4"
+msgstr ""
+
+#: inc/kirki-customizer.php:1360
+msgid "Choose Your Color 4"
+msgstr ""
+
+#: inc/kirki-customizer.php:1369
+msgid "Color 5"
+msgstr ""
+
+#: inc/kirki-customizer.php:1370
+msgid "Choose Your Color 5"
+msgstr ""
+
+#: inc/kirki-customizer.php:1379
+msgid "Color 6"
+msgstr ""
+
+#: inc/kirki-customizer.php:1380
+msgid "Choose Your Color 6"
+msgstr ""
+
+#: inc/kirki-customizer.php:1408
+msgid "Slug Settings"
+msgstr ""
+
+#: inc/kirki-customizer.php:1417
+msgid "Portfolios Slug"
+msgstr ""
+
+#: inc/kirki-customizer.php:1427
+msgid "Services Slug"
+msgstr ""
+
+#: inc/template-functions.php:84
+msgid "Image Alt Text"
+msgstr ""
+
+#: inc/template-helper.php:75
+msgid "What are you looking for?"
+msgstr ""
+
+#: inc/template-helper.php:91
+msgid "Search Here"
+msgstr ""
+
+#: inc/template-helper.php:145 inc/template-helper.php:185
+msgid "EN"
+msgstr ""
+
+#: inc/template-helper.php:146
+msgid "FR"
+msgstr ""
+
+#: inc/template-helper.php:167 inc/template-helper.php:222
+#: inc/template-helper.php:255 inc/template-helper.php:281
+#: inc/template-helper.php:314
+msgid "English"
+msgstr ""
+
+#: inc/template-helper.php:168 inc/template-helper.php:223
+#: inc/template-helper.php:282 inc/template-helper.php:315
+msgid "Spanish"
+msgstr ""
+
+#: inc/template-helper.php:169 inc/template-helper.php:224
+#: inc/template-helper.php:283 inc/template-helper.php:316
+msgid "French"
+msgstr ""
+
+#: inc/template-helper.php:250
+msgid "language"
+msgstr ""
+
+#: inc/template-helper.php:334 template-parts/offcanvas/offcanvas-1.php:26
+msgid "pixora Logo"
+msgstr ""
+
+#: inc/template-helper.php:833 inc/template-helper.php:911
+msgid "Add Color Code"
+msgstr ""
+
+#: inc/template-helper.php:841 inc/template-helper.php:876
+#: inc/template-helper.php:919 inc/template-helper.php:953
+msgid "Color"
+msgstr ""
+
+#: inc/tp-metabox.php:12
+msgid "Service SVG Icon"
+msgstr ""
+
+#: inc/tp-metabox.php:33
+msgid "TP Page Info"
+msgstr ""
+
+#: inc/tp-metabox.php:42
+msgid "Smooth Scroll Controls"
+msgstr ""
+
+#: inc/tp-metabox.php:46 inc/tp-metabox.php:63 inc/tp-metabox.php:80
+#: inc/tp-metabox.php:136 inc/tp-metabox.php:172 inc/tp-metabox.php:220
+#: inc/tp-metabox.php:250
+msgid "Default"
+msgstr ""
+
+#: inc/tp-metabox.php:47 inc/tp-metabox.php:81 inc/tp-metabox.php:137
+msgid "On"
+msgstr ""
+
+#: inc/tp-metabox.php:48 inc/tp-metabox.php:82 inc/tp-metabox.php:138
+msgid "Off"
+msgstr ""
+
+#: inc/tp-metabox.php:59
+msgid "Theme Background Color"
+msgstr ""
+
+#: inc/tp-metabox.php:64
+msgid "Dark"
+msgstr ""
+
+#: inc/tp-metabox.php:65
+msgid "Light"
+msgstr ""
+
+#: inc/tp-metabox.php:76
+msgid "Magic Cursor Color"
+msgstr ""
+
+#: inc/tp-metabox.php:132
+msgid "Blur Footer Overlay"
+msgstr ""
+
+#: inc/tp-metabox.php:153
+msgid "Bradcrumb"
+msgstr ""
+
+#: inc/tp-metabox.php:160
+msgid "Show Breadcrumb ?"
+msgstr ""
+
+#: inc/tp-metabox.php:167
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/tp-metabox.php:173 inc/tp-metabox.php:221 inc/tp-metabox.php:251
+msgid "Elementor"
+msgstr ""
+
+#: inc/tp-metabox.php:184
+msgid "Select Breadcrumb Template"
+msgstr ""
+
+#: inc/tp-metabox.php:187 inc/tp-metabox.php:233 inc/tp-metabox.php:263
+msgid "Select a template"
+msgstr ""
+
+#: inc/tp-metabox.php:207
+msgid "Header & Footer"
+msgstr ""
+
+#: inc/tp-metabox.php:215
+msgid "Header"
+msgstr ""
+
+#: inc/tp-metabox.php:230
+msgid "Select Header Template"
+msgstr ""
+
+#: inc/tp-metabox.php:260
+msgid "Select Footer Template"
+msgstr ""
+
+#: inc/tp-metabox.php:274
+msgid "Sticky Footer ?"
+msgstr ""
+
+#: inc/tp-metabox.php:294
+msgid "Upload Mesonary Image"
+msgstr ""
+
+#: inc/tp-metabox.php:300
+msgid "Upload"
+msgstr ""
+
+#: inc/tp-metabox.php:313
+msgid "Post Single Layout"
+msgstr ""
+
+#: inc/tp-metabox.php:321
+msgid "Select Single Layout"
+msgstr ""
+
+#: inc/tp-metabox.php:325
+msgid "Standard"
+msgstr ""
+
+#: inc/tp-metabox.php:326
+msgid "Full Width"
+msgstr ""
+
+#: inc/tp-metabox.php:339
+msgid "TP Gallery Post"
+msgstr ""
+
+#: inc/tp-metabox.php:345
+msgid "Gallery"
+msgstr ""
+
+#: inc/tp-metabox.php:357
+msgid "TP Video Post"
+msgstr ""
+
+#: inc/tp-metabox.php:363
+msgid "Video"
+msgstr ""
+
+#: inc/tp-metabox.php:368
+msgid "Place your video url."
+msgstr ""
+
+#: inc/tp-metabox.php:376
+msgid "TP Audio Post"
+msgstr ""
+
+#: inc/tp-metabox.php:382
+msgid "Audio"
+msgstr ""
+
+#: inc/tp-metabox.php:387
+msgid "Place your audio url.."
+msgstr ""
+
+#: inc/tp-metabox.php:444
+msgid "Avater"
+msgstr ""
+
+#: template-parts/blog/blog-single-navigation.php:19
+msgid "Next Post"
+msgstr ""
+
+#: template-parts/blog/blog-single-navigation.php:35
+msgid "No Next Post Available"
+msgstr ""
+
+#: template-parts/blog/blog-single-related.php:12
+msgid "Related Posts"
+msgstr ""
+
+#: template-parts/blog/blog-single-share.php:16
+msgid "Tagged with :"
+msgstr ""
+
+#: template-parts/content-none.php:15
+msgid "Nothing Found"
+msgstr ""
+
+#. translators: 1: link to WP admin new post page.
+#: template-parts/content-none.php:26
+#, php-format
+msgid ""
+"Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr ""
+
+#: template-parts/content-none.php:40
+msgid ""
+"Sorry, but nothing matched your search terms. Please try again with some "
+"different keywords."
+msgstr ""
+
+#: template-parts/content-none.php:48
+msgid ""
+"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
+"searching can help."
+msgstr ""
+
+#: template-parts/content-page.php:5 template-parts/content-search.php:34
+#: template-parts/content.php:46
+msgid "Pages:"
+msgstr ""
+
+#: template-parts/content-page.php:9
+msgid "Page"
+msgstr ""
+
+#. Theme Name of the plugin/theme
+msgid "Pixora"
+msgstr ""
+
+#. Theme URI of the plugin/theme
+msgid "https://wp.aqlova.com/pixora/"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid "Pixora - Digital Agency and Portfolio WordPress Theme"
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "Theme_Pure"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://themeforest.net/user/aqlova/"
+msgstr ""
+
+#. Template Name of the plugin/theme
+msgid "Page Sidebar"
+msgstr ""

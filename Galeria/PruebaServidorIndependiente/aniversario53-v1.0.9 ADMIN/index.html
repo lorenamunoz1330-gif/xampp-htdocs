@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aniversario 53</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.0/jquery.min.js"></script>
+
+    <style>
+        /* 🔸 Pantalla de aviso en orientación vertical */
+        #rotate-warning {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(180deg, #000 0%, #111 100%);
+            color: #fff;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 9999;
+            font-family: "Arial", sans-serif;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+            #rotate-warning img {
+                width: 120px;
+                max-width: 30vw;
+                height: auto;
+                margin-bottom: 25px;
+                filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+                animation: rotateAnim 2s infinite ease-in-out;
+            }
+
+            #rotate-warning h2 {
+                font-size: 1.8em;
+                margin-bottom: 10px;
+                font-weight: 700;
+            }
+
+            #rotate-warning p {
+                font-size: 1.1em;
+                opacity: 0.9;
+                max-width: 300px;
+                line-height: 1.4em;
+            }
+
+        /* 🔁 Animación suave de rotación */
+        @keyframes rotateAnim {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(90deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 🔹 Aviso de orientación -->
+    <div id="rotate-warning">
+        <img src="TemplateData/rotate.png" alt="Gira tu dispositivo">
+        <h2>Gira tu dispositivo</h2>
+        <p>Esta aplicación solo está disponible en orientación horizontal.</p>
+    </div>
+
+    <!-- 🔹 Contenedor principal de Unity -->
+    <div id="unity-container" class="unity-desktop">
+        <canvas id="unity-canvas"></canvas>
+        <div id="overlay-clip" class="overlay">
+            <div id="overlay" class="overlay-layer"></div>
+        </div>
+        <div id="unity-loading-bar">
+            <div id="unity-logo"></div>
+        </div>
+        <div id="unity-footer">
+            <div id="unity-webgl-logo"></div>
+            <div id="unity-fullscreen-button"></div>
+            <div id="unity-build-title">Aniversario 53</div>
+        </div>
+        <div id="counter" class="counter">
+            <p id="loadingInfo" style="position: relative; top: 28px;">loading</p>
+            <h1 id="progressC">0%</h1>
+            <div id="ProgressLineB" class="ProgressLineB"></div>
+            <div id="ProgressLine" class="ProgressLine"></div>
+        </div>
+
+        <button id="fullscreen-btn"
+                style="position:absolute; bottom:10px; right:10px; z-index:100; display:none;
+      background:transparent; border:none; cursor:pointer;">
+            <img src="TemplateData/fullscreen.png" alt="Pantalla Completa"
+                 style="width:40px; height:40px; filter:drop-shadow(0 0 3px rgba(0,0,0,0.5));">
+        </button>
+    </div>
+
+    <div id="loadingBox">
+        <div class="vertical-centered-box">
+            <div class="content">
+                <div class="loader-circle"></div>
+                <div class="loader-line-mask">
+                    <div class="loader-line"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 🔸 Mostrar aviso si el dispositivo está en vertical
+        function checkOrientation() {
+            const warning = document.getElementById('rotate-warning');
+            const unityContainer = document.getElementById('unity-container');
+            if (window.innerHeight > window.innerWidth) {
+                warning.style.display = 'flex';
+                unityContainer.style.display = 'none';
+            } else {
+                warning.style.display = 'none';
+                unityContainer.style.display = 'block';
+            }
+        }
+
+        window.addEventListener('orientationchange', checkOrientation);
+        window.addEventListener('resize', checkOrientation);
+        window.addEventListener('load', checkOrientation);
+
+        // 🔹 Configuración Unity
+        var buildUrl = "Build";
+        var loaderUrl = buildUrl + "/aniversario53-v1.0.9 ADMIN.loader.js";
+        var config = {
+            dataUrl: buildUrl + "/aniversario53-v1.0.9 ADMIN.data",
+            frameworkUrl: buildUrl + "/aniversario53-v1.0.9 ADMIN.framework.js",
+            codeUrl: buildUrl + "/aniversario53-v1.0.9 ADMIN.wasm",
+            streamingAssetsUrl: "StreamingAssets",
+            companyName: "Ezphera",
+            productName: "Aniversario 53",
+            productVersion: "1.0.9",
+        };
+
+        var container = document.querySelector("#unity-container");
+        var canvas = document.querySelector("#unity-canvas");
+        var fullscreenButton = document.querySelector("#unity-fullscreen-button");
+        var loadingBar = document.querySelector("#unity-loading-bar");
+
+        container.className = "unity-mobile";
+        loadingBar.style.display = "block";
+
+        var script = document.createElement("script");
+        script.src = loaderUrl;
+        script.onload = () => {
+            createUnityInstance(canvas, config, (progress) => {
+                document.getElementById("progressC").innerHTML = Math.floor((100 * progress)) + "%";
+                document.getElementById("ProgressLine").style.width = (200 * progress) + "px";
+            }).then((unityInstance) => {
+                $('#overlay').delay(350).animate({ "margin-left": '-=1700' }, 'slow').fadeOut();
+                $('#overlay-clip').delay(350).animate({ opacity: 0 }, 'slow').fadeOut();
+                $('#counter').delay(200).animate({ opacity: 0, "margin-top": '-=100' }, 150, function () {
+                    $(this).css("display", "none");
+                });
+                $('#loadingBox').delay(200).animate({ "margin-top": '+=100', opacity: 0 }, '200', function () {
+                    $(this).css("display", "none");
+                });
+                loadingBar.style.display = "none";
+
+                fullscreenButton.onclick = () => {
+                    unityInstance.SetFullscreen(1);
+                };
+
+                //document.getElementById("fullscreen-btn").style.display = "block";
+            }).catch((message) => {
+                alert(message);
+            });
+        };
+        document.body.appendChild(script);
+
+        function requestFullscreen() {
+            const canvas = document.querySelector('canvas');
+            if (canvas && canvas.requestFullscreen) {
+                canvas.requestFullscreen();
+            }
+            document.removeEventListener('click', requestFullscreen);
+        }
+
+        document.addEventListener('click', requestFullscreen);
+        document.getElementById('fullscreen-btn').addEventListener('click', requestFullscreen);
+    </script>
+</body>
+</html>

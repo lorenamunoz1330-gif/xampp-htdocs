@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard Ezphera</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: url(https://www.metaverzo.com/wp-content/uploads/2022/02/metaverzo-2022-slide4.jpg);
+      color: white;
+    }
+
+    .contenido {
+      padding: 2rem;
+    }
+
+    #avatar-flotante {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 300px;
+      height: 500px;
+      border: none;
+      background: transparent;
+      z-index: 9999;
+      backdrop-filter: none; /* sin efecto vidrio, pero puedes activarlo */
+    }
+    #unity-canvas{
+    background: transparent !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenido">
+    <h1>test iframe del avatar comercial como ventana flotante</h1>
+     </div>
+
+  <iframe
+    id="avatar-flotante"
+    src="AvatarSiluetaV0.0.2/index.html"
+    allow="microphone; xr">
+  </iframe>
+
+</body>
+</html>

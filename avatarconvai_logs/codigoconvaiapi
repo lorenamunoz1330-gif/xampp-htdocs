@@ -1,0 +1,250 @@
+import requests
+from dataclasses import dataclass
+from datetime import datetime
+from zoneinfo import ZoneInfo  # Py>=3.9
+from typing import Any, Dict, List, Optional
+import threading
+import queue
+import time
+
+# ---------- CONFIG ----------
+CRM_URL = "https://rebrandgame.com/avatarconvai_logs/insert_update.php"
+TIMEOUT_S = 5
+HEADERS = {"Content-Type": "application/json"}
+UNITY_COUNTER_FILE = "contador.txt"
+
+# ---------- COLA DE ENVÍO SEGURA ----------
+_send_queue = queue.Queue()
+_sending_thread_started = False
+
+
+def _start_sending_thread():
+    """Inicia un hilo persistente que vacía la cola."""
+    global _sending_thread_started
+    if _sending_thread_started:
+        return
+
+    def worker():
+        while True:
+            payload = _send_queue.get()
+            if payload is None:
+                break
+            try:
+                res = requests.post(CRM_URL, json=payload, headers=HEADERS, timeout=TIMEOUT_S)
+                if 200 <= res.status_code < 300:
+                    print(f"[CRM] OK → interacción #{payload.get('interactionCounter')}")
+                else:
+                    print(f"[CRM] Error {res.status_code}: {res.text}")
+            except Exception as e:
+                print(f"[CRM] Error de red: {e}")
+            finally:
+                _send_queue.task_done()
+            time.sleep(0.3)  # pequeño delay para evitar congestión
+
+    threading.Thread(target=worker, daemon=True).start()
+    _sending_thread_started = True
+
+
+def send_to_crm_async(payload: Dict[str, Any]):
+    """Coloca los datos en la cola para ser enviados por el hilo de fondo."""
+    _start_sending_thread()
+    _send_queue.put(payload)
+
+
+# ---------- UTILIDADES ----------
+def _now_bogota_str() -> str:
+    tz = ZoneInfo("America/Bogota")
+    return datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def _str_or_default(v: Optional[str]) -> str:
+    v = (v or "").strip()
+    return v if v else "No proporcionado"
+
+
+def _ensure_array_str(v: Any) -> List[str]:
+    if v is None:
+        return ["No proporcionado"]
+    if isinstance(v, list):
+        out = [str(x) for x in v if str(x).strip()]
+        return out if out else ["No proporcionado"]
+    s = str(v).strip()
+    return [s] if s else ["No proporcionado"]
+
+
+def _looks_like_email(s: str) -> bool:
+    s = s or ""
+    return "@" in s and "." in s.split("@")[-1]
+
+
+def _digits_count(s: str) -> int:
+    return sum(ch.isdigit() for ch in s or "")
+
+
+# ---------- SCORING ----------
+def _valoracion_interes(presupuesto: str, fecha_critica: str, interes: str) -> int:
+    presupuesto_l = (presupuesto or "").lower()
+    interes_l = (interes or "").lower()
+    fecha_l = (fecha_critica or "").lower()
+
+    urgent_30 = any(k in fecha_l for k in ["hoy", "ya", "inmediato", "inmediata"])
+    urgent_60 = False
+
+    try:
+        if len(fecha_critica) >= 10 and fecha_critica[4] == "-" and fecha_critica[7] == "-":
+            due = datetime.fromisoformat(fecha_critica[:10])
+            today = datetime.now(ZoneInfo("America/Bogota")).date()
+            days = (due.date() - today).days
+            urgent_30 = days <= 30
+            urgent_60 = days <= 60
+    except Exception:
+        pass
+
+    if ("aprob" in presupuesto_l and urgent_30) or ("cotiz" in interes_l or "demo" in interes_l):
+        return 5
+    if ("proceso" in presupuesto_l or "rango" in presupuesto_l) or urgent_60:
+        return 4
+    if interes_l.strip():
+        return 3
+    if presupuesto_l == "" and fecha_l == "":
+        return 2
+    return 1
+
+
+def _lead_score(presupuesto: str, fecha_critica: str, encaje: str,
+                proyecto_detalle: str, contacto_completo: bool) -> int:
+    p = (presupuesto or "").lower()
+    if "aprob" in p:
+        s_pres = 30
+    elif "proceso" in p:
+        s_pres = 20
+    elif "rango" in p:
+        s_pres = 15
+    else:
+        s_pres = 0
+
+    s_urg = 0
+    try:
+        if len(fecha_critica) >= 10 and fecha_critica[4] == "-" and fecha_critica[7] == "-":
+            due = datetime.fromisoformat(fecha_critica[:10])
+            today = datetime.now(ZoneInfo("America/Bogota")).date()
+            days = (due.date() - today).days
+            if days <= 30:
+                s_urg = 20
+            elif days <= 60:
+                s_urg = 15
+            elif days <= 90:
+                s_urg = 10
+    except Exception:
+        pass
+
+    e = (encaje or "").lower()
+    if any(k in e for k in ["vr", "ar", "mr", "webapp", "web app", "sitio web", "juego", "advergame", "simulador"]):
+        s_enc = 20
+    elif any(k in e for k in ["app", "software", "plataforma"]):
+        s_enc = 10
+    else:
+        s_enc = 0
+
+    detalle = (proyecto_detalle or "").strip()
+    if len(detalle) >= 180:
+        s_cla = 15
+    elif len(detalle) >= 60:
+        s_cla = 10
+    else:
+        s_cla = 0
+
+    s_con = 15 if contacto_completo else 5
+    return s_pres + s_urg + s_enc + s_cla + s_con
+
+
+# ---------- CONTADOR DE INTERACCIONES (UNIDAD) ----------
+def _read_unity_counter() -> int:
+    try:
+        with open(UNITY_COUNTER_FILE, "r") as f:
+            return int(f.read().strip())
+    except Exception:
+        return 0
+
+
+def handle_event(data: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Procesa un evento de Convai y envía los datos al CRM.
+    Siempre toma el contador actualizado de Unity desde contador.txt.
+    """
+    unity_counter = _read_unity_counter()
+
+    # ---------- DATOS DEL LEAD ----------
+    nombre_completo = _str_or_default(data.get("nombre_completo"))
+    email = _str_or_default(data.get("email"))
+    telefono = _str_or_default(data.get("telefono"))
+    cargo = _str_or_default(data.get("cargo"))
+    empresa = _str_or_default(data.get("empresa"))
+    proyecto_especifico = _str_or_default(data.get("proyecto_especifico"))
+    presupuesto_aprobado = _str_or_default(data.get("presupuesto_aprobado"))
+    fecha_critica = _str_or_default(data.get("fecha_critica"))
+    interes_explicito = _str_or_default(data.get("interes_explicito"))
+    otros_datos = _ensure_array_str(data.get("otros_datos"))
+
+    contacto_completo = (
+        nombre_completo != "No proporcionado"
+        and _looks_like_email(email)
+        and _digits_count(telefono) >= 10
+    )
+
+    valoracion_interes = int(data.get("valoracion_interes") or _valoracion_interes(
+        presupuesto_aprobado, fecha_critica, interes_explicito
+    ))
+
+    lead_score = int(data.get("lead_score") or _lead_score(
+        presupuesto_aprobado, fecha_critica, proyecto_especifico,
+        proyecto_especifico, contacto_completo
+    ))
+
+    comentario_cualitativo = _str_or_default(data.get("comentario_cualitativo"))
+    if comentario_cualitativo == "No proporcionado":
+        comentario_cualitativo = (
+            f"Lead generado por avatar. Proyecto: {proyecto_especifico}. "
+            f"Presupuesto: {presupuesto_aprobado}. "
+            f"Urgencia: {fecha_critica}. Interés: {interes_explicito}. "
+            f"Otros datos: {', '.join(otros_datos)}"
+        )
+
+    payload = {
+        "nombre_completo": nombre_completo,
+        "cargo": cargo,
+        "empresa": empresa,
+        "telefono": telefono,
+        "email": email,
+        "proyecto_especifico": proyecto_especifico,
+        "presupuesto_aprobado": presupuesto_aprobado,
+        "fecha_critica": fecha_critica,
+        "interes_explicito": interes_explicito,
+        "otros_datos": otros_datos,
+        "valoracion_interes": valoracion_interes,
+        "lead_score": lead_score,
+        "comentario_cualitativo": comentario_cualitativo,
+        "fecha_insercion_bd": _now_bogota_str(),
+        "interactionCounter": unity_counter,
+    }
+
+    # ---------- VALIDACIONES INMEDIATAS ----------
+    if not _looks_like_email(email):
+        mensaje_avatar = "El correo electrónico proporcionado no es válido."
+        status = 400
+    elif nombre_completo == "No proporcionado":
+        mensaje_avatar = "Falta el nombre completo del contacto."
+        status = 400
+    else:
+        # Enviar al CRM en background (cola)
+        send_to_crm_async(payload)
+        mensaje_avatar = f"Perfecto, {nombre_completo}. Ya registré tus datos y nuestro equipo se pondrá en contacto contigo pronto."
+        status = 200
+
+    # Retornar mensaje al usuario inmediatamente
+    return {
+        "ok": status == 200,
+        "status": status,
+        "payload": payload,
+        "message": mensaje_avatar
+    }

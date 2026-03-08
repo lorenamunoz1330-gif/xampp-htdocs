@@ -1,0 +1,319 @@
+{
+  "parameters": {
+    "nombre_completo": {
+      "type": "string",
+      "description": "Nombre completo del cliente. Ejemplo: Juan Pérez"
+    },
+    "cargo": {
+      "type": "string",
+      "description": "Cargo o rol del cliente en la empresa. Ejemplo: Gerente de TI"
+    },
+    "empresa": {
+      "type": "string",
+      "description": "Nombre de la empresa del cliente. Ejemplo: Acme Corp"
+    },
+    "telefono": {
+      "type": "string",
+      "description": "Número de teléfono del cliente, en formato local o internacional. Ejemplo: +57 3001234567"
+    },
+    "email": {
+      "type": "string",
+      "description": "Correo electrónico válido del cliente. Ejemplo: cliente@empresa.com"
+    },
+    "proyecto_especifico": {
+      "type": "string",
+      "description": "Descripción breve del proyecto que el cliente quiere realizar."
+    },
+    "presupuesto_aprobado": {
+      "type": "string",
+      "description": "Estado del presupuesto: 'sí', 'no', 'en proceso' o un rango estimado."
+    },
+    "fecha_critica": {
+      "type": "string",
+      "description": "Fecha crítica o deadline para el proyecto en formato YYYY-MM-DD o texto libre."
+    },
+    "interes_explicito": {
+      "type": "string",
+      "description": "Frase textual que muestre la intención del cliente. Ejemplo: 'Quiero cotización esta semana'."
+    },
+    "otros_datos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lista de detalles adicionales útiles para calificar el lead."
+    },
+    "valoracion_interes": {
+      "type": "integer",
+      "description": "Valoración de interés de 1 a 5 según nivel de madurez del lead."
+    },
+    "lead_score": {
+      "type": "integer",
+      "description": "Puntaje del lead (0 a 100) según criterios de presupuesto, urgencia y encaje."
+    },
+    "comentario_cualitativo": {
+      "type": "string",
+      "description": "Resumen en 1–2 frases sobre el lead y su contexto."
+    },
+    "fecha_insercion_bd": {
+      "type": "string",
+      "description": "Fecha y hora local en formato YYYY-MM-DD HH:mm:ss (zona horaria America/Bogota)."
+    },
+    "interactionCounter": {
+      "type": "integer",
+      "description": "Número de interacciones realizadas en esta conversación."
+    }
+  },
+  "required": [
+    "nombre_completo",
+    "email",
+    "proyecto_especifico",
+    "valoracion_interes",
+    "lead_score",
+    "comentario_cualitativo"
+  ]
+}
+import requests
+from dataclasses import dataclass
+from datetime import datetime
+from zoneinfo import ZoneInfo  # Py>=3.9
+from typing import Any, Dict, List, Tuple, Optional
+
+CRM_URL = "https://rebrandgame.com/avatarconvai_logs/insert_update.php"  # <--- AJUSTA ESTO
+TIMEOUT_S = 12
+HEADERS = {
+    "Content-Type": "application/json",
+    # "Authorization": "Bearer TU_TOKEN",  # <--- opcional
+}
+
+# ---------- Utilidades ----------
+def _now_bogota_str() -> str:
+    tz = ZoneInfo("America/Bogota")
+    return datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
+
+def _str_or_default(v: Optional[str]) -> str:
+    v = (v or "").strip()
+    return v if v else "No proporcionado"
+
+def _ensure_array_str(v: Any) -> List[str]:
+    if v is None:
+        return ["No proporcionado"]
+    if isinstance(v, list):
+        out = [str(x) for x in v if str(x).strip()]
+        return out if out else ["No proporcionado"]
+    # si viene single string
+    s = str(v).strip()
+    return [s] if s else ["No proporcionado"]
+
+def _looks_like_email(s: str) -> bool:
+    s = s or ""
+    return "@" in s and "." in s.split("@")[-1]
+
+def _digits_count(s: str) -> int:
+    return sum(ch.isdigit() for ch in s or "")
+
+# ---------- Scoring compacto (ajustado a tus reglas) ----------
+def _valoracion_interes(presupuesto: str, fecha_critica: str, interes: str) -> int:
+    presupuesto_l = (presupuesto or "").lower()
+    interes_l = (interes or "").lower()
+    fecha_l = (fecha_critica or "").lower()
+
+    urgent_30 = any(k in fecha_l for k in ["hoy", "ya", "inmediato", "inmediata"])  # heurística
+    # si trae fecha tipo YYYY-MM-DD, tratamos de parsear para urgencia
+    try:
+        if len(fecha_critica) >= 10 and fecha_critica[4] == "-" and fecha_critica[7] == "-":
+            due = datetime.fromisoformat(fecha_critica[:10])
+            today = datetime.now(ZoneInfo("America/Bogota")).date()
+            days = (due.date() - today).days
+            urgent_30 = days <= 30
+            urgent_60 = days <= 60
+        else:
+            urgent_60 = False
+    except Exception:
+        urgent_60 = False
+
+    if ("aprob" in presupuesto_l and urgent_30) or ("cotiz" in interes_l or "demo" in interes_l):
+        return 5
+    if ("proceso" in presupuesto_l or "rango" in presupuesto_l) or urgent_60:
+        return 4
+    if interes_l.strip():
+        return 3
+    if presupuesto_l == "" and fecha_l == "":
+        return 2
+    return 1
+
+def _lead_score(presupuesto: str, fecha_critica: str, encaje: str,
+                proyecto_detalle: str, contacto_completo: bool) -> int:
+    # Presupuesto
+    p = (presupuesto or "").lower()
+    if "aprob" in p:
+        s_pres = 30
+    elif "proceso" in p:
+        s_pres = 20
+    elif "rango" in p:
+        s_pres = 15
+    elif "no" in p:
+        s_pres = 0
+    else:
+        s_pres = 0
+
+    # Urgencia
+    s_urg = 0
+    try:
+        if len(fecha_critica) >= 10 and fecha_critica[4] == "-" and fecha_critica[7] == "-":
+            due = datetime.fromisoformat(fecha_critica[:10])
+            today = datetime.now(ZoneInfo("America/Bogota")).date()
+            days = (due.date() - today).days
+            if days <= 30:
+                s_urg = 20
+            elif days <= 60:
+                s_urg = 15
+            elif days <= 90:
+                s_urg = 10
+            else:
+                s_urg = 0
+        else:
+            s_urg = 0
+    except Exception:
+        s_urg = 0
+
+    # Encaje (VR/AR/MR/WebApp/Juego/Simulador)
+    e = (encaje or "").lower()
+    if any(k in e for k in ["vr", "ar", "mr", "webapp", "web app", "sitio web", "juego", "advergame", "simulador"]):
+        s_enc = 20
+    elif any(k in e for k in ["app", "software", "plataforma"]):
+        s_enc = 10
+    else:
+        s_enc = 0
+
+    # Claridad del proyecto
+    detalle = (proyecto_detalle or "").strip()
+    if len(detalle) >= 180:
+        s_cla = 15
+    elif len(detalle) >= 60:
+        s_cla = 10
+    else:
+        s_cla = 0
+
+    # Contacto completo
+    s_con = 15 if contacto_completo else 5
+
+    return s_pres + s_urg + s_enc + s_cla + s_con
+
+# ---------- Implementación principal ----------
+def handle_event(data: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    data: dict con los campos capturados por el avatar (Convai slots).
+    Devuelve: dict con { "ok": bool, "status": int, "payload": dict, "response": Any, "error": str|None }
+    """
+
+    # 1) Extraer y normalizar entradas
+    nombre_completo = _str_or_default(data.get("nombre_completo"))
+    cargo = _str_or_default(data.get("cargo"))
+    empresa = _str_or_default(data.get("empresa"))
+    telefono = _str_or_default(data.get("telefono"))
+    email = _str_or_default(data.get("email"))
+    proyecto_especifico = _str_or_default(data.get("proyecto_especifico"))
+    presupuesto_aprobado = _str_or_default(data.get("presupuesto_aprobado"))
+    fecha_critica = _str_or_default(data.get("fecha_critica"))
+    interes_explicito = _str_or_default(data.get("interes_explicito"))
+    otros_datos = _ensure_array_str(data.get("otros_datos"))
+    interactionCounter = int(data.get("interactionCounter") or 0)
+
+    # 2) Validaciones ligeras (no bloqueamos; solo mejoramos)
+    if email == "No proporcionado" or not _looks_like_email(email):
+        # Si no hay email, mantenemos "No proporcionado" para no romper guardado
+        pass
+    contacto_completo = (
+        nombre_completo != "No proporcionado" and
+        _looks_like_email(email) and
+        _digits_count(telefono) >= 10
+    )
+
+    # 3) Valoración y score (si vienen dados, respetamos; si no, calculamos)
+    valoracion_interes = int(data.get("valoracion_interes") or 0)
+    if not (1 <= valoracion_interes <= 5):
+        valoracion_interes = _valoracion_interes(presupuesto_aprobado, fecha_critica, interes_explicito)
+
+    lead_score = int(data.get("lead_score") or -1)
+    if lead_score < 0:
+        # Para encaje usamos la descripción del proyecto como proxy
+        lead_score = _lead_score(
+            presupuesto=presupuesto_aprobado,
+            fecha_critica=fecha_critica,
+            encaje=proyecto_especifico,
+            proyecto_detalle=proyecto_especifico,
+            contacto_completo=contacto_completo
+        )
+
+    # 4) Comentario cualitativo (si no viene, lo generamos breve)
+    comentario_cualitativo = _str_or_default(
+        data.get("comentario_cualitativo")
+    )
+    if comentario_cualitativo == "No proporcionado":
+        comentario_cualitativo = (
+            "Lead generado por avatar. Proyecto: "
+            f"{proyecto_especifico}. Presupuesto: {presupuesto_aprobado}. "
+            f"Urgencia/fecha: {fecha_critica}. Interés: {interes_explicito}."
+        )
+
+    fecha_insercion_bd = _str_or_default(data.get("fecha_insercion_bd"))
+    if fecha_insercion_bd == "No proporcionado":
+        fecha_insercion_bd = _now_bogota_str()
+
+    # 5) Construcción del payload EXACTO que exige tu CRM
+    payload = {
+        "nombre_completo": nombre_completo,
+        "cargo": cargo,
+        "empresa": empresa,
+        "telefono": telefono,
+        "email": email,
+        "proyecto_especifico": proyecto_especifico,
+        "presupuesto_aprobado": presupuesto_aprobado,
+        "fecha_critica": fecha_critica,
+        "interes_explicito": interes_explicito,
+        "otros_datos": otros_datos,
+        "valoracion_interes": valoracion_interes,
+        "lead_score": lead_score,
+        "comentario_cualitativo": comentario_cualitativo,
+        "fecha_insercion_bd": fecha_insercion_bd,
+        "interactionCounter": interactionCounter
+    }
+
+    # 6) POST con reintento simple
+    try:
+        res = requests.post(CRM_URL, json=payload, headers=HEADERS, timeout=TIMEOUT_S)
+        if 200 <= res.status_code < 300:
+            mensaje = "Los datos fueron guardados correctamente. ¡Gracias por tu información!"
+            return {
+                "ok": True,
+                "status": res.status_code,
+                "payload": payload,
+                "response": safe_json(res),
+                "mensaje": mensaje,
+                "error": None
+            }
+
+
+        # Reintento una vez si 5xx o timeout lógico
+        if 500 <= res.status_code < 600:
+            res2 = requests.post(CRM_URL, json=payload, headers=HEADERS, timeout=TIMEOUT_S)
+            if 200 <= res2.status_code < 300:
+                return {"ok": True, "status": res2.status_code, "payload": payload, "response": safe_json(res2), "error": None}
+            return {"ok": False, "status": res2.status_code, "payload": payload, "response": safe_json(res2), "error": "server_error_retry_failed"}
+        return {"ok": False, "status": res.status_code, "payload": payload, "response": safe_json(res), "error": "client_or_server_error"}
+    except requests.RequestException as e:
+        # Reintento por excepción (timeout, conexión, etc.)
+        try:
+            res2 = requests.post(CRM_URL, json=payload, headers=HEADERS, timeout=TIMEOUT_S)
+            if 200 <= res2.status_code < 300:
+                return {"ok": True, "status": res2.status_code, "payload": payload, "response": safe_json(res2), "error": None}
+            return {"ok": False, "status": res2.status_code, "payload": payload, "response": safe_json(res2), "error": f"exception_retry_failed: {e}"}
+        except requests.RequestException as e2:
+            return {"ok": False, "status": 0, "payload": payload, "response": None, "error": f"network_exception: {e2}"}
+
+def safe_json(res: requests.Response) -> Any:
+    try:
+        return res.json()
+    except Exception:
+        return res.text
